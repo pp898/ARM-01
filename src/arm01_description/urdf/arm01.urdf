@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<robot name="arm01">
+
+  <!-- 底座 -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.08" length="0.10"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.1 0.3 0.8 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- 大臂 -->
+  <link name="upper_arm">
+    <visual>
+      <origin xyz="0 0 0.15"/>
+      <geometry>
+        <box size="0.06 0.06 0.30"/>
+      </geometry>
+      <material name="orange">
+        <color rgba="1 0.5 0.1 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- 小臂 -->
+  <link name="forearm">
+    <visual>
+      <origin xyz="0 0 0.10"/>
+      <geometry>
+        <box size="0.05 0.05 0.20"/>
+      </geometry>
+      <material name="green">
+        <color rgba="0.1 0.8 0.2 1"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- J1：底座旋转 -->
+  <joint name="base_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="upper_arm"/>
+    <origin xyz="0 0 0.05"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14"
+           effort="10" velocity="1"/>
+  </joint>
+
+  <!-- J2：肘关节 -->
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm"/>
+    <child link="forearm"/>
+    <origin xyz="0 0 0.30"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57"
+           effort="10" velocity="1"/>
+  </joint>
+
+</robot>

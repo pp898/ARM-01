@@ -1,0 +1,8 @@
+#告诉git哪些文件不需要管理
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.bak
+*.swp
