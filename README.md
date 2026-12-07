@@ -32,6 +32,7 @@ ARM-01 是一个用于学习机器人学、运动学和机器人控制的个人�
 
 ## 项目结构
 
+```text
 ARM-01/
 ├── src/
 │   └── arm01_description/
@@ -41,6 +42,7 @@ ARM-01/
 │       └── urdf/
 ├── .gitignore
 └── README.md
+```
 
 ## 项目目标
 
